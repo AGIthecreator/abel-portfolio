@@ -9,7 +9,7 @@ import { LAB_SESSION_STORAGE_KEY } from "@/lib/lab/session";
 import { LAB_RUN_TTL_HOURS } from "@/lib/legal/identity";
 
 export const metadata: Metadata = {
-  title: "Cookies | AGI TheCreator",
+  title: "Cookies",
   description: "Cookies y almacenamiento local que usa realmente AGI TheCreator.",
   alternates: { canonical: "/cookies" },
   openGraph: {

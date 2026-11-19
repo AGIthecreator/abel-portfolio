@@ -4,24 +4,29 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
+/**
+ * NO publicar en producción hasta sustituir por testimonios reales verificados.
+ * Este módulo no está montado en ninguna ruta pública actualmente.
+ * Inventar clientes/citas daña E-E-A-T y puede incumplir políticas anti-spam.
+ */
 export const EVIDENCE_TESTIMONIALS = [
   {
     src: "/testimonio1.PNG",
-    name: "Laura Méndez",
-    business: "Cafetería",
-    quote: "Ahora las reservas entran solas y no tengo que estar pendiente del móvil.",
+    name: "[PENDIENTE nombre real]",
+    business: "[PENDIENTE]",
+    quote: "[PENDIENTE cita real con permiso]",
   },
   {
     src: "/testimonio2.PNG",
-    name: "Jordi Planas",
-    business: "Tienda",
-    quote: "Antes me daba vergüenza enseñar mi web.",
+    name: "[PENDIENTE nombre real]",
+    business: "[PENDIENTE]",
+    quote: "[PENDIENTE cita real con permiso]",
   },
   {
     src: "/testimonio3.PNG",
-    name: "Elena Vázquez",
-    business: "Clínica",
-    quote: "He dejado de perder tardes enteras organizando citas.",
+    name: "[PENDIENTE nombre real]",
+    business: "[PENDIENTE]",
+    quote: "[PENDIENTE cita real con permiso]",
   },
 ] as const;
 

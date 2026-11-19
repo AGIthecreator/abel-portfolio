@@ -25,6 +25,12 @@ export const BRAND_LOGO_ABSOLUTE = `${SITE_URL}${BRAND_LOGO_PATH}` as const;
 
 export const WEBSITE_ID = `${SITE_URL}/#website` as const;
 export const ORGANIZATION_ID = `${SITE_URL}/#organization` as const;
+export const PERSON_ID = `${SITE_URL}/#person` as const;
+
+/** Perfil oficial indicado por el propietario. */
+export const ORGANIZATION_SAME_AS = [
+  "https://www.instagram.com/agithecreator/",
+] as const;
 
 export const OG_IMAGE = {
   url: OG_IMAGE_PATH,
@@ -40,9 +46,9 @@ function organizationTelephone(): string | undefined {
 }
 
 /**
- * Grafo único de la portada: WebSite + estudio.
+ * Grafo único de la portada: WebSite + Organization + Person.
  * Valladolid es la ciudad de servicio. No hay calle pública, así que la
- * dirección solo lleva localidad y país.
+ * dirección solo lleva localidad y país (no LocalBusiness).
  * Los servicios concretos viven en sus páginas como Service.provider → @id.
  */
 export function getHomeJsonLd() {
@@ -73,6 +79,7 @@ export function getHomeJsonLd() {
           url: BRAND_LOGO_ABSOLUTE,
         },
         image: OG_IMAGE_ABSOLUTE,
+        sameAs: [...ORGANIZATION_SAME_AS],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Valladolid",
@@ -121,11 +128,19 @@ export function getHomeJsonLd() {
             },
           ],
         },
-        founder: {
-          "@type": "Person",
-          name: OPERATOR.fullName,
-          jobTitle: "Fundador y desarrollador",
-        },
+        founder: { "@id": PERSON_ID },
+      },
+      {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        name: OPERATOR.fullName,
+        givenName: OPERATOR.firstName,
+        jobTitle: "Fundador y desarrollador",
+        worksFor: { "@id": ORGANIZATION_ID },
+        url: SITE_URL,
+        email: CONTACT_EMAIL,
+        ...(telephone ? { telephone } : {}),
+        description: OPERATOR.note,
       },
     ],
   };

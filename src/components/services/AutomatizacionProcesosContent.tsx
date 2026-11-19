@@ -306,10 +306,21 @@ export function AutomatizacionProcesosContent() {
         eyebrow="Proceso"
         title="Cómo se trabaja"
         lead={
-          <p>
-            Un resumen. El detalle está en{" "}
-            <TextLink href="/como-trabajamos">cómo trabajamos</TextLink>.
-          </p>
+          <>
+            <p>
+              Un resumen. El detalle está en{" "}
+              <TextLink href="/como-trabajamos">cómo trabajamos</TextLink>.
+            </p>
+            <p>
+              Si quieres estimar cuántas horas se van en una tarea que se
+              repite, usa la{" "}
+              <TextLink href="/herramientas/calculadora-tiempo">
+                calculadora de tiempo en tareas repetitivas
+              </TextLink>
+              . No decide si conviene automatizar: ayuda a ver el tamaño del
+              problema.
+            </p>
+          </>
         }
         surface
         stripes="up"

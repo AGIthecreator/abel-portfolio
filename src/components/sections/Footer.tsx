@@ -6,6 +6,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { handleSectionNavClick } from "@/lib/scroll-to-section";
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/contact/info";
+import { ORGANIZATION_SAME_AS } from "@/lib/seo/site";
+
+const INSTAGRAM_URL = ORGANIZATION_SAME_AS[0];
 
 const EMAIL = CONTACT_EMAIL;
 const MAILTO = CONTACT_MAILTO;
@@ -69,12 +72,12 @@ export function Footer() {
             href="/"
             onClick={isHome ? scrollToTopCleanUrl : undefined}
             className="outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070b13]"
-            aria-label="Ir al inicio — AGItheCreator"
+            aria-label="Ir al inicio — AGI TheCreator"
           >
             <Image
               id="footer-brand-logo-img"
               src="/logos/LogoAGItheCreator.webp"
-              alt="AGItheCreator"
+              alt="AGI TheCreator"
               width={320}
               height={320}
               quality={80}
@@ -176,6 +179,14 @@ export function Footer() {
               <p className="text-center font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400 opacity-50">
                 AGITHECREATOR HECHO EN VALLADOLID · ESPAÑA © 2026
               </p>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer me"
+                className={`${navLinkClass} opacity-70 hover:opacity-100`}
+              >
+                Instagram
+              </a>
             </div>
           </div>
         </div>

@@ -30,8 +30,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: HOME_TITLE,
+  title: {
+    default: HOME_TITLE,
+    template: "%s | AGI TheCreator",
+  },
   description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
   openGraph: {
     siteName: SITE_NAME,
     locale: SITE_LOCALE,
@@ -57,6 +61,9 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 };

@@ -17,7 +17,14 @@ import {
   relatedArticles,
   type Article,
 } from "@/lib/content/articles";
-import { ORGANIZATION_ID, SITE_NAME, SITE_URL } from "@/lib/seo/site";
+import { OPERATOR } from "@/lib/contact/info";
+import { buildImageObject } from "@/lib/seo/image-credits";
+import {
+  ORGANIZATION_ID,
+  PERSON_ID,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo/site";
 
 type Params = { slug: string };
 
@@ -35,7 +42,7 @@ export async function generateMetadata({
   if (!article) return {};
   const path = articlePath(article.slug);
   return {
-    title: `${article.title} | AGI TheCreator`,
+    title: article.title,
     description: article.description,
     alternates: { canonical: path },
     openGraph: {
@@ -47,10 +54,10 @@ export async function generateMetadata({
       type: "article",
       images: [
         {
-          url: "/og-image.png",
+          url: article.image.src,
           width: 1200,
           height: 630,
-          alt: article.title,
+          alt: article.image.alt,
         },
       ],
     },
@@ -58,7 +65,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: article.title,
       description: article.description,
-      images: ["/og-image.png"],
+      images: [article.image.src],
     },
   };
 }
@@ -73,13 +80,20 @@ function articleJsonLd(article: Article) {
         headline: article.title,
         description: article.description,
         inLanguage: "es-ES",
-        mainEntityOfPage: url,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": url,
+        },
+        url,
         author: {
           "@type": "Person",
-          name: "Abel González Iglesias",
+          "@id": PERSON_ID,
+          name: OPERATOR.fullName,
         },
         publisher: { "@id": ORGANIZATION_ID },
-        image: `${SITE_URL}${article.image.src}`,
+        image: buildImageObject(article.image.src, {
+          caption: article.image.alt,
+        }),
       },
       {
         "@type": "BreadcrumbList",
@@ -113,9 +127,32 @@ export default async function ArticuloPage({
   const imageFirst = ARTICLES.findIndex((item) => item.slug === article.slug) % 2 === 1;
   const copy = (
     <header>
-      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-violet-300/80">
-        {categoryTitle(article.categoryId)} · {readingMinutes(article)} min
-      </p>
+      <nav
+        aria-label="Migas de pan"
+        className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-violet-300/80"
+      >
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <li>
+            <Link href="/" className="hover:text-violet-200">
+              Inicio
+            </Link>
+          </li>
+          <li aria-hidden className="text-violet-300/40">
+            /
+          </li>
+          <li>
+            <Link href="/recursos" className="hover:text-violet-200">
+              Recursos
+            </Link>
+          </li>
+          <li aria-hidden className="text-violet-300/40">
+            /
+          </li>
+          <li className="text-zinc-500">
+            {categoryTitle(article.categoryId)} · {readingMinutes(article)} min
+          </li>
+        </ol>
+      </nav>
       <h1 className="mt-4 font-serif text-[clamp(1.85rem,4.4vw,2.8rem)] font-normal leading-[1.12] tracking-[-0.03em] text-[#F3F1EB]">
         {article.title}
       </h1>

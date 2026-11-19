@@ -7,9 +7,9 @@ import {
   StripeBand,
 } from "@/components/resources/ResourceBands";
 import { RepetitiveTimeCalculator } from "@/components/tools/RepetitiveTimeCalculator";
-import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
+import { SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/seo/site";
 
-const TITLE = "Calculadora de tiempo en tareas repetitivas | AGI TheCreator";
+const TITLE = "Calculadora de tiempo en tareas repetitivas";
 const DESCRIPTION =
   "Calcula las horas que un negocio dedica a una tarea repetitiva. El cálculo se hace en tu navegador y no se envía a ningún sitio.";
 
@@ -18,34 +18,37 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/herramientas/calculadora-tiempo" },
   openGraph: {
-    title: TITLE,
+    title: `${TITLE} | ${SITE_NAME}`,
     description: DESCRIPTION,
     url: `${SITE_URL}/herramientas/calculadora-tiempo`,
     siteName: SITE_NAME,
     locale: "es_ES",
     type: "website",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Calculadora de tiempo de AGI TheCreator" }],
+    images: [
+      {
+        url: "/recursos/calculadora-mesa.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Tres cuadernos oscuros y una carpeta en color hueso sobre una mesa de madera, con luz violeta.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: `${TITLE} | ${SITE_NAME}`,
     description: DESCRIPTION,
-    images: ["/og-image.png"],
+    images: ["/recursos/calculadora-mesa.jpg"],
   },
 };
 
-const breadcrumbJsonLd = {
+const pageJsonLd = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Calculadora de tiempo",
-      item: `${SITE_URL}/herramientas/calculadora-tiempo`,
-    },
-  ],
+  "@type": "WebPage",
+  name: TITLE,
+  url: `${SITE_URL}/herramientas/calculadora-tiempo`,
+  description: DESCRIPTION,
+  inLanguage: "es-ES",
+  isPartOf: { "@id": WEBSITE_ID },
 };
 
 export default function CalculadoraTiempoPage() {
@@ -96,17 +99,28 @@ export default function CalculadoraTiempoPage() {
             <p className="max-w-[46ch] text-[16px] leading-[1.75] text-zinc-300">
               No todo ese tiempo puede recuperarse al automatizar. Hay que valorar excepciones, supervisión, configuración y mantenimiento. El cálculo sirve para identificar procesos que merece la pena estudiar.
             </p>
-            <Link
-              href="/automatizacion-de-procesos"
-              className="mt-6 inline-flex min-h-11 items-center bg-[#F3F1EB] px-5 text-[14px] font-medium text-[#12151f] hover:bg-[#e7e2d6]"
-            >
-              Analizar mi proceso
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[14px]">
+              <Link
+                href="/automatizacion-de-procesos"
+                className="inline-flex min-h-11 items-center bg-[#F3F1EB] px-5 text-[14px] font-medium text-[#12151f] hover:bg-[#e7e2d6]"
+              >
+                Automatización de procesos
+              </Link>
+              <Link
+                href="/recursos/articulos/que-tareas-automatizar"
+                className="inline-flex min-h-11 items-center text-zinc-200 underline decoration-violet-400/35 underline-offset-[3px] hover:text-white"
+              >
+                Qué tareas merece la pena automatizar
+              </Link>
+            </div>
           </section>
         </StripeBand>
       </main>
       <Footer />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+      />
     </>
   );
 }

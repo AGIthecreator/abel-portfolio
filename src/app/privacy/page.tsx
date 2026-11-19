@@ -22,7 +22,7 @@ import {
 } from "@/lib/legal/identity";
 
 export const metadata: Metadata = {
-  title: "Privacidad | AGI TheCreator",
+  title: "Privacidad",
   description: "Cómo trata AGI TheCreator los datos personales en este sitio.",
   alternates: { canonical: "/privacy" },
   openGraph: {

@@ -272,6 +272,22 @@ export const ARTICLES: readonly Article[] = [
           "Automatizar todo es una mala meta. La útil es esta: quitar el trabajo repetido que ya sabes hacer igual, y dejar en manos de una persona lo que de verdad cambia de un caso a otro.",
         ],
       },
+      {
+        type: "p",
+        parts: [
+          "Si quieres cuantificar las horas de una tarea concreta, usa la ",
+          {
+            href: "/herramientas/calculadora-tiempo",
+            label: "calculadora de tiempo en tareas repetitivas",
+          },
+          ". El número orienta; la decisión sigue dependiendo de las excepciones y de si la regla está clara. El detalle de cómo se plantea un flujo está en ",
+          {
+            href: "/automatizacion-de-procesos",
+            label: "automatización de procesos",
+          },
+          ".",
+        ],
+      },
     ],
   },
   {

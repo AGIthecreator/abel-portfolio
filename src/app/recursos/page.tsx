@@ -29,7 +29,7 @@ const INDEX_VISUALS: Record<string, { src: string; alt: string }> = {
   },
 };
 
-const TITLE = "Recursos para negocios | AGI TheCreator";
+const TITLE = "Recursos para negocios";
 const DESCRIPTION =
   "Artículos para entender la presencia digital, las webs y los procesos de un negocio antes de encargar nada.";
 
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/recursos" },
   openGraph: {
-    title: TITLE,
+    title: `${TITLE} | AGI TheCreator`,
     description: DESCRIPTION,
     url: "https://agithecreator.com/recursos",
     siteName: "AGI TheCreator",
@@ -46,18 +46,18 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/recursos/destacado.jpg",
         width: 1200,
         height: 630,
-        alt: "AGI TheCreator: recursos",
+        alt: "Una carpeta en color hueso adelantada entre carpetas azul noche.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: `${TITLE} | AGI TheCreator`,
     description: DESCRIPTION,
-    images: ["/og-image.png"],
+    images: ["/recursos/destacado.jpg"],
   },
 };
 

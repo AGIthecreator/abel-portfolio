@@ -3,13 +3,16 @@ import { SiteNavbar } from "@/components/SiteNavbar";
 import { ComoTrabajamos } from "@/components/sections/ComoTrabajamos";
 import { Footer } from "@/components/sections/Footer";
 
+const TITLE = "Cómo trabajamos";
+const DESCRIPTION =
+  "El proceso de principio a fin, explicado en claro: qué hacemos, cuándo y por qué. Para que diseñar tu web no se sienta como contratar magia negra.";
+
 export const metadata: Metadata = {
-  title: "Cómo trabajamos | AGI TheCreator",
-  description:
-    "El proceso de principio a fin, explicado en claro: qué hacemos, cuándo y por qué. Para que diseñar tu web no se sienta como contratar magia negra.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/como-trabajamos" },
   openGraph: {
-    title: "Cómo trabajamos | AGI TheCreator",
+    title: `${TITLE} | AGI TheCreator`,
     description:
       "No necesitas saber de webs. Necesitas saber qué va a pasar. Te explico el proceso desde el principio, sin tecnicismos ni sorpresas.",
     url: "https://agithecreator.com/como-trabajamos",
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cómo trabajamos | AGI TheCreator",
+    title: `${TITLE} | AGI TheCreator`,
     description:
       "El proceso de principio a fin, sin tecnicismos ni sorpresas. Valladolid y toda España.",
     images: ["/og-image.png"],

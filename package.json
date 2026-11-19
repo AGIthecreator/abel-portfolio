@@ -11,7 +11,10 @@
     "test:lab-contacts": "node scripts/lab-contacts-memory.mjs && node scripts/lab-contacts-sql.mjs",
     "lab:apply-sql": "node scripts/apply-lab-sql.mjs",
     "generate-favicons": "node scripts/generate-favicons.mjs",
-    "optimize-images": "node scripts/optimize-images.mjs"
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "seo:images": "node scripts/seo-image-inventory.mjs",
+    "seo:images:json": "node scripts/seo-image-inventory.mjs --json",
+    "seo:indexnow": "node scripts/notify-indexnow.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.2.6",

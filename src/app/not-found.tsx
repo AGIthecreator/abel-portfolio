@@ -3,7 +3,7 @@ import Link from "next/link";
 import { NotFoundMascot } from "@/components/not-found/NotFoundMascot";
 
 export const metadata: Metadata = {
-  title: "Página no encontrada | AGI TheCreator",
+  title: "Página no encontrada",
   description:
     "Esta ruta no existe. Vuelve al inicio o consulta precios y servicios de AGI TheCreator.",
   robots: {

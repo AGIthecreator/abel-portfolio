@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -166,26 +166,33 @@ function FaqAccordionItem({
         </span>
       </button>
 
-      <AnimatePresence initial={false}>
-        {isOpen ? (
-          <motion.div
-            id={panelId}
-            role="region"
-            aria-label={`Respuesta: ${question}`}
-            initial={reduceMotion ? false : { height: 0, opacity: 0 }}
-            animate={
-              reduceMotion ? undefined : { height: "auto", opacity: 1 }
-            }
-            exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="overflow-hidden"
-          >
-            <p className="max-w-[42ch] pb-3.5 pr-10 text-[14px] leading-[1.7] text-zinc-400 sm:pb-4 sm:text-[15px] sm:leading-[1.75]">
-              <FaqAnswer answer={answer} links={links} />
-            </p>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {/* Respuestas siempre en el DOM para SSR y rastreadores; la altura anima la UI. */}
+      <motion.div
+        id={panelId}
+        role="region"
+        aria-label={`Respuesta: ${question}`}
+        initial={false}
+        animate={
+          reduceMotion
+            ? undefined
+            : { height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }
+        }
+        style={
+          reduceMotion
+            ? {
+                height: isOpen ? "auto" : 0,
+                opacity: isOpen ? 1 : 0,
+                overflow: "hidden",
+              }
+            : undefined
+        }
+        transition={{ duration: 0.3, ease: "easeOut" }}
+        className="overflow-hidden"
+      >
+        <p className="max-w-[42ch] pb-3.5 pr-10 text-[14px] leading-[1.7] text-zinc-400 sm:pb-4 sm:text-[15px] sm:leading-[1.75]">
+          <FaqAnswer answer={answer} links={links} />
+        </p>
+      </motion.div>
     </article>
   );
 }

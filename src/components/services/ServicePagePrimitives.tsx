@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { Manrope, Newsreader } from "next/font/google";
 import Image from "next/image";
@@ -558,26 +558,35 @@ function FaqDisclosure({
         </span>
       </button>
 
-      <AnimatePresence initial={false}>
-        {isOpen ? (
-          <motion.div
-            id={panelId}
-            role="region"
-            aria-label={`Respuesta: ${question}`}
-            initial={reduceMotion ? false : { height: 0, opacity: 0 }}
-            animate={reduceMotion ? undefined : { height: "auto", opacity: 1 }}
-            exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="overflow-hidden"
-          >
-            <div className="max-w-[68ch] space-y-4 pb-7 pr-8 text-[15px] leading-[1.8] text-zinc-300 sm:pb-8 sm:text-base">
-              {answer.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {/* Respuestas siempre en el DOM para SSR y rastreadores; la altura anima la UI. */}
+      <motion.div
+        id={panelId}
+        role="region"
+        aria-label={`Respuesta: ${question}`}
+        initial={false}
+        animate={
+          reduceMotion
+            ? undefined
+            : { height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }
+        }
+        style={
+          reduceMotion
+            ? {
+                height: isOpen ? "auto" : 0,
+                opacity: isOpen ? 1 : 0,
+                overflow: "hidden",
+              }
+            : undefined
+        }
+        transition={{ duration: 0.3, ease: "easeOut" }}
+        className="overflow-hidden"
+      >
+        <div className="max-w-[68ch] space-y-4 pb-7 pr-8 text-[15px] leading-[1.8] text-zinc-300 sm:pb-8 sm:text-base">
+          {answer.map((paragraph, idx) => (
+            <p key={idx}>{paragraph}</p>
+          ))}
+        </div>
+      </motion.div>
     </article>
   );
 }

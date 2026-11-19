@@ -136,7 +136,7 @@ export function SiteNavbar() {
             <Image
               id="navbar-brand-logo-img"
               src="/logos/NavbarAGI.webp"
-              alt="AGI"
+              alt="AGI TheCreator"
               width={116}
               height={39}
               priority

@@ -3,6 +3,7 @@ import { SiteNavbar } from "@/components/SiteNavbar";
 import { Pricing } from "@/components/sections/Pricing";
 import { Footer } from "@/components/sections/Footer";
 import { MAINTENANCE_OFFER, PRODUCTS, formatEurAmount, type Product } from "@/lib/commerce";
+import { ORGANIZATION_ID, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
 function productById(id: Product["id"]): Product {
   const product = PRODUCTS.find((item) => item.id === id);
@@ -15,16 +16,18 @@ const profesional = productById("profesional");
 const medida = productById("a-medida");
 const sistemas = productById("sistemas");
 
+const TITLE = "Precios de webs y automatización";
+const DESCRIPTION = `Web de entrada ${formatEurAmount(entrada.publicFromEur)}, web profesional ${formatEurAmount(profesional.publicFromEur)}, proyecto a medida desde ${formatEurAmount(medida.publicFromEur)}, automatización desde ${formatEurAmount(sistemas.publicFromEur)} y mantenimiento ${formatEurAmount(MAINTENANCE_OFFER.priceFromEur)}/mes. Precios sin IVA. Valladolid y toda España.`;
+
 export const metadata: Metadata = {
-  title: "Precios de webs y automatización | AGI TheCreator",
-  description: `Web de entrada ${formatEurAmount(entrada.publicFromEur)}, web profesional ${formatEurAmount(profesional.publicFromEur)}, proyecto a medida desde ${formatEurAmount(medida.publicFromEur)}, automatización desde ${formatEurAmount(sistemas.publicFromEur)} y mantenimiento ${formatEurAmount(MAINTENANCE_OFFER.priceFromEur)}/mes. Precios sin IVA. Valladolid y toda España.`,
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/precios" },
   openGraph: {
-    title: "Precios de webs y automatización | AGI TheCreator",
-    description:
-      `Web de entrada, web profesional, proyecto a medida y automatización. Mantenimiento ${formatEurAmount(MAINTENANCE_OFFER.priceFromEur)}/mes. Alcance claro, sin humo.`,
-    url: "https://agithecreator.com/precios",
-    siteName: "AGI TheCreator",
+    title: `${TITLE} | ${SITE_NAME}`,
+    description: `Web de entrada, web profesional, proyecto a medida y automatización. Mantenimiento ${formatEurAmount(MAINTENANCE_OFFER.priceFromEur)}/mes. Alcance claro, sin humo.`,
+    url: `${SITE_URL}/precios`,
+    siteName: SITE_NAME,
     locale: "es_ES",
     type: "website",
     images: [
@@ -38,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Precios | AGI TheCreator",
+    title: `${TITLE} | ${SITE_NAME}`,
     description:
       "Webs, proyectos a medida, automatización y mantenimiento. Desde Valladolid para toda España.",
     images: ["/og-image.png"],
@@ -48,7 +51,7 @@ export const metadata: Metadata = {
 const offerJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Servicios AGI TheCreator",
+  name: `Servicios ${SITE_NAME}`,
   itemListElement: [
     ...PRODUCTS.map((tier, index) => ({
       "@type": "ListItem",
@@ -67,11 +70,7 @@ const offerJsonLd = {
           priceCurrency: "EUR",
           valueAddedTaxIncluded: false,
         },
-        seller: {
-          "@type": "ProfessionalService",
-          name: "AGI TheCreator",
-          url: "https://agithecreator.com",
-        },
+        seller: { "@id": ORGANIZATION_ID },
       },
     })),
     {
@@ -90,11 +89,7 @@ const offerJsonLd = {
           unitText: "MONTH",
           valueAddedTaxIncluded: false,
         },
-        seller: {
-          "@type": "ProfessionalService",
-          name: "AGI TheCreator",
-          url: "https://agithecreator.com",
-        },
+        seller: { "@id": ORGANIZATION_ID },
       },
     },
   ],

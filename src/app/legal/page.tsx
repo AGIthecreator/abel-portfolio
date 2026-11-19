@@ -14,7 +14,7 @@ import {
 } from "@/lib/legal/identity";
 
 export const metadata: Metadata = {
-  title: "Aviso legal | AGI TheCreator",
+  title: "Aviso legal",
   description: "Información legal del sitio AGI TheCreator.",
   alternates: { canonical: "/legal" },
   openGraph: {
