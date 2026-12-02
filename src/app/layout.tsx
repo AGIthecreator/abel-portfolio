@@ -66,6 +66,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  other: {
+    "msvalidate.01": "D2D8998274B0ED14F0F3036A694D10E0",
+  },
 };
 
 export default function RootLayout({
