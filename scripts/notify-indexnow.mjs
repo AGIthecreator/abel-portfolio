@@ -29,9 +29,8 @@ const DEFAULT_PATHS = [
   "/recursos/articulos/que-tareas-automatizar",
   "/recursos/articulos/web-a-medida-o-herramienta",
   "/recursos/articulos/rediseno-o-mejora",
-  "/legal",
-  "/privacy",
-  "/cookies",
+  // Cumplimiento (prioridad baja): no se incluyen en el envío automático.
+  // Se pueden notificar a mano si hace falta: npm run seo:indexnow -- /legal
 ];
 
 function getKey() {
